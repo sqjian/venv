@@ -1,5 +1,7 @@
 # AGENTS.md
 
+本项目用于构建 devcontainer 镜像。
+
 ## 包管理器
 
 - Python → **uv**（非 pip/poetry）
