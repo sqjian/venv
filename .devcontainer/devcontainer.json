@@ -7,6 +7,6 @@
         "HOST_PROJECT_PATH": "${localWorkspaceFolder}"
     },
     "postCreateCommand": "docker --version",
-    "postAttachCommand": "mise r utils:post-cmd",
+    "postAttachCommand": "mise r ops:post-cmd",
     "remoteUser": "root"
 }

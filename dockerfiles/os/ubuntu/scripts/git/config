@@ -2,6 +2,8 @@
 	quotepath = false
 	autocrlf = false
 	safecrlf = true
+[init]
+	defaultBranch = main
 [pull]
 	rebase = true
 [push]
@@ -9,11 +11,9 @@
 	useForceIfIncludes = true
 [fetch]
 	prune = true
+[rebase]
+	missingCommitsCheck = error
 [merge]
 	conflictStyle = zdiff3
 [rerere]
 	enabled = true
-[rebase]
-	missingCommitsCheck = error
-[init]
-	defaultBranch = main
