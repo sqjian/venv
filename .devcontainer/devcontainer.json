@@ -6,7 +6,6 @@
     "remoteEnv": {
         "HOST_PROJECT_PATH": "${localWorkspaceFolder}"
     },
-    "postCreateCommand": "docker --version",
-    "postAttachCommand": "mise r ops:post-cmd",
+    "postCreateCommand": "mise bs",
     "remoteUser": "root"
 }
