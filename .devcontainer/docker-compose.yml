@@ -28,6 +28,7 @@ x-common-config: &common-config
     - /sqjian/.saves/cache/mise:/root/.local/share/mise
     # xdg data
     - /sqjian/.saves/data/codex:/root/.codex
+    - /sqjian/.saves/data/gemini:/root/.gemini
     - /sqjian/.saves/data/claude:/root/.claude
     - /sqjian/.saves/data/krew:/root/.krew
     - /sqjian/.saves/data/ssh:/root/.ssh:rw
