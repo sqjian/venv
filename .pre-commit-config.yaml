@@ -1,0 +1,62 @@
+exclude: ^(vendor|\.venv)/
+
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
+repos:
+  - repo: builtin
+    hooks:
+      - id: mixed-line-ending
+        args: [--fix=no]
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+      - id: check-json5
+      - id: check-toml
+      - id: check-xml
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-symlinks
+      - id: destroyed-symlinks
+      - id: check-executables-have-shebangs
+
+  - repo: local
+    hooks:
+      - id: shfmt
+        name: shfmt
+        entry: shfmt
+        args: [-l, -w, -ci, -i, "2"]
+        language: system
+        types: [shell]
+
+      - id: shellcheck
+        name: shellcheck
+        entry: shellcheck
+        language: system
+        types: [shell]
+
+      - id: ruff
+        name: ruff check
+        entry: uv run ruff check --fix --no-unsafe-fixes
+        language: system
+        types: [python]
+
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
+
+      - id: ty
+        name: ty check
+        entry: uv run ty check
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: signoff
+        name: add Signed-off-by trailer
+        entry: mise git:commit-msg
+        language: system
+        stages: [commit-msg]
+        always_run: true
