@@ -25,6 +25,7 @@ function install_all() {
   # === 系统基础 ===
   ./locales/install.sh
   ./tools/install.sh
+  ./sshd/install.sh
   ./7zip/install.sh
   ./ninja/install.sh
 
