@@ -45,7 +45,6 @@ function install_all() {
   ./vim/install.sh
   ./ripgrep/install.sh
   ./fd/install.sh
-  ./shfmt/install.sh
   ./starship/install.sh
   ./chezmoi/install.sh
 
