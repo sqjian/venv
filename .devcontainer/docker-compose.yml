@@ -37,6 +37,10 @@ x-common-config: &common-config
     - /sqjian/.saves/data/fish:/root/.local/share/fish
     - /sqjian/.saves/data/chezmoi:/root/.local/share/chezmoi
   gpus: all
+  # Keep Codex daemon state local to each container.
+  tmpfs:
+    - /root/.codex/app-server-control:mode=0700
+    - /root/.codex/app-server-daemon:mode=0700
 
 services:
   workspace:
